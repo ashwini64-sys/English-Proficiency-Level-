@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Take a 100-question English proficiency quiz and get an indicative CEFR level.">
+    <title>English Level Check</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="questions.js" defer></script>
+    <script src="app.js" defer></script>
+    
+  </head>
+  <body>
+    <main class="shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="English Level Check home">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span>English <strong>Level Check</strong></span>
+        </a>
+        <span class="header-note">A 100-question proficiency quiz</span>
+      </header>
+
+      <section id="welcome" class="welcome-card">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Find your level</div>
+        <h1>How strong is<br><span>your English?</span></h1>
+        <p class="intro">Take this self-check to get an estimate of your English proficiency, from beginner to proficient.</p>
+        <div class="details">
+          <div class="detail">
+            <span class="detail-icon" aria-hidden="true">100</span>
+            <span><strong>Questions</strong><small>One at a time</small></span>
+          </div>
+          <div class="detail">
+            <span class="detail-icon" aria-hidden="true">⏱</span>
+            <span><strong>About 20 minutes</strong><small>Take your time</small></span>
+          </div>
+          <div class="detail">
+            <span class="detail-icon" aria-hidden="true">✓</span>
+            <span><strong>Instant result</strong><small>Answers explained</small></span>
+          </div>
+        </div>
+        <button id="start-button" class="button button-primary">Start the quiz <span aria-hidden="true">→</span></button>
+        <p class="disclaimer">This quiz is an informal guide, not an official language certification.</p>
+      </section>
+
+      <section id="quiz" class="quiz-card" hidden aria-labelledby="question-text">
+        <div class="quiz-top">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> English proficiency check</div>
+            <p id="question-count" class="question-count"></p>
+          </div>
+          <button id="exit-button" class="text-button" type="button">Exit quiz</button>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="question-layout">
+          <div class="question-main">
+            <p id="question-category" class="category-label"></p>
+            <h1 id="question-text" tabindex="-1"></h1>
+            <fieldset id="answer-options" class="answer-options">
+              <legend class="visually-hidden">Choose one answer</legend>
+            </fieldset>
+            <p id="answer-hint" class="answer-hint" aria-live="polite"></p>
+            <div class="quiz-actions">
+              <button id="previous-button" class="button button-secondary" type="button">← Previous</button>
+              <button id="next-button" class="button button-primary" type="button">Next question →</button>
+              <button id="finish-button" class="button button-primary" type="button" hidden>See my result →</button>
+            </div>
+          </div>
+          <aside class="question-nav" aria-label="Question navigation">
+            <div class="nav-heading"><strong>Your answers</strong><span id="answered-count">0/100</span></div>
+            <p class="nav-hint">Select a number to jump to a question.</p>
+            <div id="question-grid" class="question-grid"></div>
+            <div class="grid-legend"><span class="legend-dot answered-dot"></span> Answered <span class="legend-dot current-dot"></span> Current</div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="results" class="results-card" hidden aria-live="polite"></section>
+
+      <footer class="site-footer">
+        <span>Build your confidence, one question at a time.</span>
+        <span>English Level Check <span aria-hidden="true">·</span> Self-assessment</span>
+      </footer>
+    </main>
+  </body>
+</html>
